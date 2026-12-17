@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кыркты house — Дома, бани, чаны и активный отдых в горах Башкирии</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-green: #1b2d22;
+      --deep-green: #132018;
+      --btn-green: #3d553f;
+      --btn-green-hover: #2f4331;
+      --dark-brown: #3b281e;
+      --cream: #f2ece1;
+      --card-cream: #f8f4ed;
+      --text-dark: #261f1a;
+      --text-muted: #62574e;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- HEADER --- */
+    header {
+      background-color: var(--dark-green);
+      color: var(--white);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #f8f4ed;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #b8c4b9;
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: #e6e2da;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .btn-top {
+      background-color: var(--cream);
+      color: var(--dark-green);
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    .btn-top:hover {
+      background-color: #ffffff;
+    }
+
+    /* --- HERO --- */
+    .hero {
+      position: relative;
+      min-height: 680px;
+      background: linear-gradient(90deg, rgba(19,32,24,0.45) 0%, rgba(19,32,24,0.65) 55%, rgba(19,32,24,0.8) 100%),
+                  url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 5% 110px;
+      color: var(--white);
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-box {
+      max-width: 540px;
+    }
+
+    .hero-box h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.12;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+    }
+
+    .hero-box p {
+      font-size: 17px;
+      color: #eae6df;
+      margin-bottom: 28px;
+      max-width: 460px;
+      font-weight: 300;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(61, 85, 63, 0.92);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      padding: 14px 26px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-hero:hover {
+      background-color: var(--btn-green);
+      transform: translateY(-1px);
+    }
+
+    /* --- SEARCH BAR --- */
+    .search-wrapper {
+      max-width: 1160px;
+      width: 92%;
+      margin: -42px auto 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-bar {
+      background-color: var(--card-cream);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 12px 32px rgba(27, 45, 34, 0.14);
+      border: 1px solid rgba(59, 40, 30, 0.08);
+    }
+
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px;
+      border-right: 1px solid rgba(59, 40, 30, 0.12);
+    }
+
+    .search-field:last-of-type {
+      border-right: none;
+    }
+
+    .search-field svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--dark-brown);
+      flex-shrink: 0;
+    }
+
+    .field-info {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .field-info label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .field-info input, .field-info select {
+      border: none;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      outline: none;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .btn-search {
+      background-color: var(--btn-green);
+      color: var(--white);
+      border: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-search:hover {
+      background-color: var(--btn-green-hover);
+    }
+
+    /* --- SECTION HEADINGS --- */
+    .section {
+      padding: 72px 5%;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 8px;
+    }
+
+    .title-line {
+      width: 64px;
+      height: 1px;
+      background-color: rgba(59, 40, 30, 0.3);
+    }
+
+    .section-header h2 {
+      font-size: clamp(28px, 3.5vw, 38px);
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .section-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* --- CABINS GRID --- */
+    .cabins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .cabin-card {
+      background-color: var(--card-cream);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(59, 40, 30, 0.1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+
+    .cabin-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .cabin-img {
+      height: 230px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .cabin-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cabin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cabin-top h3 {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .price-block {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-block .from {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .price-block .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--dark-green);
+    }
+
+    .price-block .per {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .cabin-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .cabin-meta {
+      font-size: 12.5px;
+      color: var(--dark-brown);
+      background: rgba(59, 40, 30, 0.06);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .btn-card {
+      align-self: center;
+      background-color: var(--btn-green);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-card:hover {
+      background-color: var(--btn-green-hover);
+    }
+
+    /* --- SERVICES (DARK SECTION) --- */
+    .services-section {
+      background: linear-gradient(rgba(19, 32, 24, 0.88), rgba(19, 32, 24, 0.92)),
+                  url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80') center/cover;
+      color: var(--white);
+      padding: 76px 5%;
+    }
+
+    .services-section .section-header h2 {
+      color: var(--white);
+    }
+
+    .services-section .section-header p {
+      color: #c7d1c9;
+    }
+
+    .services-section .title-line {
+      background-color: rgba(255,255,255,0.3);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background-color: var(--card-cream);
+      color: var(--text-dark);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .service-info {
+      padding-right: 10px;
+    }
+
+    .service-info h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    .service-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--dark-green);
+      margin-bottom: 8px;
+    }
+
+    .service-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .btn-service {
+      background-color: var(--btn-green);
+      color: var(--white);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-service:hover {
+      background-color: var(--btn-green-hover);
+    }
+
+    /* --- FEATURES STRIP --- */
+    .features-strip {
+      background-color: var(--card-cream);
+      border-top: 1px solid rgba(59,40,30,0.08);
+      border-bottom: 1px solid rgba(59,40,30,0.08);
+      padding: 28px 5%;
+    }
+
+    .features-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 12px;
+    }
+
+    .feature-item:not(:last-child) {
+      border-right: 1px solid rgba(59,40,30,0.12);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      stroke: var(--dark-brown);
+      flex-shrink: 0;
+    }
+
+    .feature-text h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .feature-text p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--deep-green);
+      color: #d6ddd7;
+      padding: 58px 5% 36px;
+    }
+
+    .footer-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.8fr 1.2fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-col h5 {
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      margin-bottom: 11px;
+      color: #c5d0c7;
+    }
+
+    .footer-contact-item svg {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      stroke: #9cb09f;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 9px;
+    }
+
+    .footer-links a {
+      font-size: 13.5px;
+      color: #c5d0c7;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .subscribe-text {
+      font-size: 13px;
+      color: #b4c2b6;
+      margin-bottom: 14px;
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .subscribe-form input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .subscribe-form input::placeholder {
+      color: #96a698;
+    }
+
+    .subscribe-form button {
+      background-color: var(--btn-green);
+      color: var(--white);
+      border: none;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .social-icon:hover {
+      background: var(--btn-green);
+    }
+
+    .copyright {
+      max-width: 1160px;
+      margin: 22px auto 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #8b9c8e;
+    }
+
+    /* --- MODAL --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 32, 24, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card-cream);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal h3 {
+      font-size: 25px;
+      margin-bottom: 6px;
+      color: var(--dark-green);
+    }
+
+    .modal p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-form input, .modal-form select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid rgba(59,40,30,0.2);
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-submit {
+      background: var(--btn-green);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .modal-submit:hover {
+      background: var(--btn-green-hover);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 960px) {
+      nav {
+        display: none;
+      }
+      .search-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cabins-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-item:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid rgba(59,40,30,0.12);
+        padding-bottom: 14px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-content {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .search-bar {
+        grid-template-columns: 1fr;
+      }
+      .search-field {
+        border-right: none;
+        border-bottom: 1px solid rgba(59,40,30,0.12);
+        padding-bottom: 8px;
+      }
+      .service-card {
+        grid-template-columns: 1fr;
+      }
+      .service-img {
+        height: 200px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="logo">
+      <!-- Логотип: Горы + Ели/Березы -->
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 46L24 18L38 39L45 28L58 46H6Z" stroke="#f8f4ed" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M18 46L18 34M14 36L18 31L22 36M14 41L18 36L22 41" stroke="#f8f4ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 46L42 32M38 35L42 29L46 35M38 41L42 35L46 41" stroke="#b8c4b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">КЫРКТЫ HOUSE</span>
+        <span class="logo-sub">ГОРНЫЙ ОТДЫХ В БАШКИРИИ</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#cabins">Наши дома</a>
+      <a href="#services">Бани и чаны</a>
+      <a href="#activities">Активности</a>
+      <a href="#footer">Контакты</a>
+      <button class="btn-top" onclick="openModal('Дом')">Забронировать</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-box">
+        <h1>Уединение в горах и берёзовой чаще</h1>
+        <p>База отдыха «Кыркты house» в Абзелиловском районе: уютные дома до 6 гостей, русская баня, горячий чан, снегоходы и конные прогулки.</p>
+        <button class="btn-hero" onclick="openModal('Дом')">
+          Забронировать проживание
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrapper">
+    <div class="search-bar">
+      <div class="search-field">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.7">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <div class="field-info">
+          <label>Заезд</label>
+          <input type="date" id="checkin">
+        </div>
+      </div>
+      <div class="search-field">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.7">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <div class="field-info">
+          <label>Выезд</label>
+          <input type="date" id="checkout">
+        </div>
+      </div>
+      <div class="search-field">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.7">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <div class="field-info">
+          <label>Гости (до 6 чел.)</label>
+          <select id="guests">
+            <option>2 гостя</option>
+            <option>3 гостя</option>
+            <option>4 гостя</option>
+            <option>5 гостей</option>
+            <option>6 гостей</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-search" onclick="openModal('Дом')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Проверить даты
+      </button>
+    </div>
+  </div>
+
+  <!-- CABINS SECTION -->
+  <section class="section" id="cabins">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="title-line"></span>
+          <h2>Наши дома</h2>
+          <span class="title-line"></span>
+        </div>
+        <p>Три одинаковых просторных дома в окружении берёзового леса и гор — без ограничений по минимальным суткам.</p>
+      </div>
+
+      <div class="cabins-grid">
+        <!-- Дом 1 -->
+        <article class="cabin-card">
+          <img class="cabin-img" src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=900&q=80" alt="Дом 1 в Кыркты house">
+          <div class="cabin-body">
+            <div class="cabin-top">
+              <h3>Дом №1 «Берёзовый»</h3>
+              <div class="price-block">
+                <span class="from">от</span>
+                <span class="amount">8 000 ₽</span>
+                <span class="per">за сутки</span>
+              </div>
+            </div>
+            <p class="cabin-desc">Уютный деревянный дом в березовой чаще: панорамные окна, терраса для отдыха и всё необходимое для компании до 6 человек.</p>
+            <span class="cabin-meta">До 6 гостей • Без ограничений по суткам</span>
+            <button class="btn-card" onclick="openModal('Дом №1 «Берёзовый»')">Забронировать дом →</button>
+          </div>
+        </article>
+
+        <!-- Дом 2 -->
+        <article class="cabin-card">
+          <img class="cabin-img" src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=900&q=80" alt="Дом 2 в Кыркты house">
+          <div class="cabin-body">
+            <div class="cabin-top">
+              <h3>Дом №2 «Горный»</h3>
+              <div class="price-block">
+                <span class="from">от</span>
+                <span class="amount">8 000 ₽</span>
+                <span class="per">за сутки</span>
+              </div>
+            </div>
+            <p class="cabin-desc">Такая же комфортная планировка на 6 гостей с видом на горы Абзелиловского района. Идеален для семейного или дружеского отдыха.</p>
+            <span class="cabin-meta">До 6 гостей • Без ограничений по суткам</span>
+            <button class="btn-card" onclick="openModal('Дом №2 «Горный»')">Забронировать дом →</button>
+          </div>
+        </article>
+
+        <!-- Дом 3 -->
+        <article class="cabin-card">
+          <img class="cabin-img" src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80" alt="Дом 3 в Кыркты house">
+          <div class="cabin-body">
+            <div class="cabin-top">
+              <h3>Дом №3 «Тихий»</h3>
+              <div class="price-block">
+                <span class="from">от</span>
+                <span class="amount">8 000 ₽</span>
+                <span class="per">за сутки</span>
+              </div>
+            </div>
+            <p class="cabin-desc">Уединённый дом для 6 человек в тишине леса. Рядом — место для костра, баня и горячий чан для полного перезагрузки.</p>
+            <span class="cabin-meta">До 6 гостей • Без ограничений по суткам</span>
+            <button class="btn-card" onclick="openModal('Дом №3 «Тихий»')">Забронировать дом →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES & ACTIVITIES (DARK) -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="title-line"></span>
+          <h2>Бани, чаны и активности</h2>
+          <span class="title-line"></span>
+        </div>
+        <p>Насыщенный отдых в горах: попариться в бане, окунуться в горячий чан или отправиться на снегоходах и конях.</p>
+      </div>
+
+      <div class="services-grid" id="activities">
+        <!-- Баня -->
+        <div class="service-card">
+          <img class="service-img" src="https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=600&q=80" alt="Русская баня">
+          <div class="service-info">
+            <h3>Русская баня</h3>
+            <div class="service-price">от 1 500 ₽ / час</div>
+            <p>Настоящая парная с ароматными вениками. Сдаётся по часам отдельно или в комплекте с домом по договорённости.</p>
+            <button class="btn-service" onclick="openModal('Русская баня')">Забронировать →</button>
+          </div>
+        </div>
+
+        <!-- Чан -->
+        <div class="service-card">
+          <img class="service-img" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Горячий чан на дровах">
+          <div class="service-info">
+            <h3>Горячий чан</h3>
+            <div class="service-price">от 1 500 ₽ / час</div>
+            <p>Банный чан на дровах под открытым небом с видом на березняк и горы. Отличное дополнение к бане.</p>
+            <button class="btn-service" onclick="openModal('Горячий чан')">Забронировать →</button>
+          </div>
+        </div>
+
+        <!-- Снегоходы -->
+        <div class="service-card">
+          <img class="service-img" src="https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=600&q=80" alt="Прокат снегоходов">
+          <div class="service-info">
+            <h3>Прокат снегоходов</h3>
+            <div class="service-price">по запросу</div>
+            <p>Зимние трассы по заснеженным полям и лесам Абзелиловского района. Исправная техника и экипировка.</p>
+            <button class="btn-service" onclick="openModal('Снегоходы')">Узнать детали →</button>
+          </div>
+        </div>
+
+        <!-- Конные прогулки -->
+        <div class="service-card">
+          <img class="service-img" src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80" alt="Конные прогулки">
+          <div class="service-info">
+            <h3>Конные прогулки</h3>
+            <div class="service-price">индивидуально</div>
+            <p>Разные маршруты по живописным окрестностям села Аскарово. Длительность и маршрут обсуждаем с каждым гостем.</p>
+            <button class="btn-service" onclick="openModal('Конные прогулки')">Обсудить маршрут →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features-strip">
+    <div class="features-grid">
+      <div class="feature-item">
+        <svg class="feature-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.6">
+          <path d="M12 22V10M12 10L8 6M12 10L16 6M12 14L8 10M12 14L16 10"/><path d="M5 22h14"/>
+        </svg>
+        <div class="feature-text">
+          <h4>Берёзовая чаща и горы</h4>
+          <p>д. Аскарово, Абзелиловский район, Башкортостан</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <svg class="feature-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.6">
+          <path d="M12 2c1.5 3 4 4.5 4 8a4 4 0 1 1-8 0c0-3.5 2.5-5 4-8z"/><path d="M5 20h14"/>
+        </svg>
+        <div class="feature-text">
+          <h4>Баня и чан в любой сезон</h4>
+          <p>Почасовой прокат или комплексом с проживанием</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <svg class="feature-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.6">
+          <path d="M3 19L9 7l6 12"/><path d="M9 7l6 12"/><path d="M13 19l5-9 3 9"/>
+        </svg>
+        <div class="feature-text">
+          <h4>Активный отдых круглый год</h4>
+          <p>Снегоходы зимой, конные маршруты — в любой сезон</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom: 14px;">
+          <svg viewBox="0 0 64 64" fill="none" width="38" height="38">
+            <path d="M6 46L24 18L38 39L45 28L58 46H6Z" stroke="#f8f4ed" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-title" style="font-size: 18px;">КЫРКТЫ HOUSE</span>
+            <span class="logo-sub">ГОРНЫЙ ОТДЫХ В БАШКИРИИ</span>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: #a9b8ac; max-width: 240px;">
+          Дома, бани, чаны и активный отдых у подножия гор в Абзелиловском районе.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <div class="footer-contact-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+7 (999) 123-45-67</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>hello@kyrkty.house</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Республика Башкортостан, Абзелиловский район, д. Аскарово</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Разделы</h5>
+        <ul class="footer-links">
+          <li><a href="#cabins">Наши дома</a></li>
+          <li><a href="#services">Бани и чаны</a></li>
+          <li><a href="#activities">Снегоходы и кони</a></li>
+          <li><a href="#" onclick="openModal('Звонок')">Задать вопрос</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Оставайтесь на связи</h5>
+        <p class="subscribe-text">Узнавайте о свободных датах, акциях и сезонных предложениях.</p>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами.');">
+          <input type="email" placeholder="Ваш email" required>
+          <button type="submit">Подписаться</button>
+        </form>
+        <div class="socials">
+          <a href="#" class="social-icon" title="Telegram">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          </a>
+          <a href="#" class="social-icon" title="WhatsApp">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+          </a>
+          <a href="#" class="social-icon" title="VK">
+            <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M13.16 17.5c-5.62 0-8.82-3.85-8.95-10.25h2.81c.09 4.69 2.16 6.68 3.79 7.09V7.25h2.65v4.05c1.62-.17 3.31-2.01 3.88-4.05h2.65c-.44 2.51-2.27 4.35-3.57 5.11 1.3.61 3.38 2.23 4.17 5.14h-2.92c-.62-1.95-2.16-3.46-4.21-3.66v3.66h-.3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <span>© 2025 Кыркты house. Все права защищены.</span>
+      <span>Абзелиловский район • Республика Башкортостан</span>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3>Заявка на отдых</h3>
+      <p id="modalSubtitle">Оставьте контакты — перезвоним, подберём даты и обсудим все детали.</p>
+      <form class="modal-form" onsubmit="submitBooking(event)">
+        <input type="hidden" id="serviceType" value="">
+        <input type="text" id="clientName" placeholder="Ваше имя" required>
+        <input type="tel" id="clientPhone" placeholder="Телефон / WhatsApp" required>
+        <div class="form-row">
+          <input type="date" id="modalCheckin" required>
+          <select id="modalGuests">
+            <option value="">Гостей (до 6)</option>
+            <option>2 гостя</option>
+            <option>3 гостя</option>
+            <option>4 гостя</option>
+            <option>5 гостей</option>
+            <option>6 гостей</option>
+          </select>
+        </div>
+        <select id="extras">
+          <option value="">Дополнительно: без доп. услуг</option>
+          <option>+ Баня (по часам)</option>
+          <option>+ Горячий чан (по часам)</option>
+          <option>+ Баня и чан в комплекте</option>
+          <option>+ Снегоходы</option>
+          <option>+ Конные прогулки</option>
+        </select>
+        <button type="submit" class="modal-submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal(serviceName) {
+      const modal = document.getElementById('bookingModal');
+      document.getElementById('serviceType').value = serviceName;
+      document.getElementById('modalSubtitle').textContent =
+        'Вы выбрали: «' + serviceName + '». Оставьте контакты, и мы свяжемся с вами для подтверждения.';
+      
+      const checkin = document.getElementById('checkin').value;
+      if (checkin) document.getElementById('modalCheckin').value = checkin;
+
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('active');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const service = document.getElementById('serviceType').value || 'Проживание';
+      alert(`Спасибо, ${name}! Ваша заявка на «${service}» принята. Мы скоро свяжемся с вами.`);
+      closeModal();
+      e.target.reset();
+    }
+
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
